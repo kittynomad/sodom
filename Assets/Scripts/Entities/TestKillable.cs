@@ -43,6 +43,7 @@ public class TestKillable : MonoBehaviour, IKillable
         GameObject bloodParticle = Instantiate(_bloodParticleSystem.gameObject, transform.position, Quaternion.identity);
         GameObject bloodSmear = Instantiate(_bloodDeathFX, transform.position, Quaternion.identity);
         GameObject corpse = Instantiate(_corpseObject, transform.position, transform.rotation);
+        FXService.Instance.CreateGibs(this.transform);
 
         bloodParticle.GetComponent<ParticleSystem>().Play();
         

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6504551231627634321}
   - component: {fileID: 4842763567631282742}
   m_Layer: 0
-  m_Name: JibParticles
+  m_Name: GibParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

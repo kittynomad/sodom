@@ -44,5 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fe3ff9cc760d0449b6d5737dc9c04bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
-  ServiceReferences: []
+  ServiceReferences:
+  - {fileID: 8269472417719776932, guid: 6db4290fe8fc6d1438bb06394173a33a, type: 3}
   ServiceInstances: []

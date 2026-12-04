@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f939a3edf027faf48b73c7e62bfe1807, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FXService
+  _gibParticles: {fileID: 5819737545001057115, guid: 8dd5e211e91d28a45a9bbb19753ee88a, type: 3}
