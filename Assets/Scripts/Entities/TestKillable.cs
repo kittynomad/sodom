@@ -8,10 +8,9 @@ public class TestKillable : MonoBehaviour, IKillable
     [SerializeField] private GameObject _corpseObject;
     [SerializeField] private float _corpseFlingStrengthX = 5f;
     [SerializeField] private float _corpseFlingStrengthY = 5f;
-    [SerializeField] private ParticleSystem _bloodParticleSystem;
+    [SerializeField, System.Obsolete("Transition to using FXService")] private ParticleSystem _bloodParticleSystem;
     [SerializeField] private Material _hitFlashMat;
     private SpriteRenderer _sR;
-    [SerializeField] private GameObject _bloodDeathFX;
 
     private float currentHealth;
 
@@ -40,7 +39,7 @@ public class TestKillable : MonoBehaviour, IKillable
     public void OnKill(GameObject damageSource = null)
     {
         
-        FXService.Instance.CreateEnemyDeathEffects(transform);
+        FXService.Instance.CreateEnemyDeathEffects(transform, damageSource.transform);
 
         GameObject corpse = Instantiate(_corpseObject, transform.position, transform.rotation);
 

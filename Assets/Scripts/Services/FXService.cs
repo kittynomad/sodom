@@ -8,11 +8,18 @@ public class FXService : Service<FXService>
     [SerializeField] private GameObject _bloodParticles;
     [SerializeField] private GameObject _bloodSmearFX;
 
-    public void CreateEnemyDeathEffects(Transform enemyTransform)
+    public void CreateEnemyDeathEffects(Transform enemyTransform, Transform damageSource = null)
     {
         Instantiate(_bloodParticles, enemyTransform.position, enemyTransform.rotation);
-        Instantiate(_bloodSmearFX, enemyTransform.position, enemyTransform.rotation);
+        GameObject temp = Instantiate(_bloodSmearFX, enemyTransform.position, enemyTransform.rotation);
         CreateGibs(enemyTransform);
+        if(damageSource != null)
+        {
+            bool damageSourceIsRight = damageSource.position.x > enemyTransform.position.x;
+            if (damageSourceIsRight) temp.transform.localScale = new Vector3(-1, 1, 1);
+
+        }
+
     }
 
     public void CreateGibs(Transform jibPosition)
