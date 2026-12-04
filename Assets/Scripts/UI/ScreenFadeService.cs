@@ -14,7 +14,7 @@ using UnityEngine.UI;
 
 namespace TFOOL.UI
 {
-    public class ScreenFadeService : Service
+    public class ScreenFadeService : Service<ScreenFadeService>
     {
         [SerializeField, BoxGroup("References")] private Image fadeImage;
         [SerializeField] private AsyncTimeline fadeTimeline;

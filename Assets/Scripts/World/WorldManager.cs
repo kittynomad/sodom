@@ -76,7 +76,7 @@ namespace TFOOL.World
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
-        private T GetService<T>() where T : Service
+        private T GetService<T>() where T : Service<MonoBehaviour>
         {
             return ServiceInstances.Find(x => x is T) as T;
         }

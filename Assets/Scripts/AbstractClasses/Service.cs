@@ -12,20 +12,49 @@ using UnityEngine;
 
 namespace TFOOL.ManagersAndServices
 {
-    public class Service : MonoBehaviour, IInitializable
+    public abstract class Service : MonoBehaviour, IInitializable
     {
-        private bool hasFinishedInitializing = false;
-        public bool HasFinishedInitializing { get => hasFinishedInitializing; }
+        public virtual bool HasFinishedInitializing => throw new System.NotImplementedException();
 
-        public virtual async Awaitable Initialize()
+        public virtual void DeInitialize()
         {
+            throw new System.NotImplementedException();
+        }
+
+        public virtual Awaitable Initialize()
+        {
+            throw new System.NotImplementedException();
+        }
+    }
+
+    public class Service<T> : Service where T : MonoBehaviour
+    {
+        public static T Instance;
+
+        private bool hasFinishedInitializing = false;
+        public override bool HasFinishedInitializing { get => hasFinishedInitializing; }
+
+        public override async Awaitable Initialize()
+        {
+            #region Singleton
+            if(Instance == null)
+            {
+                Instance = this as T;
+                DontDestroyOnLoad(this);
+            }
+            else if (Instance != this)
+            {
+                Destroy(this);
+            }
+            #endregion
+
             await Awaitable.WaitForSecondsAsync(0.1f);
             Debug.Log(this.GetType().Name + " has finished initializing");
             hasFinishedInitializing = true;
             return;
         }
 
-        public virtual void DeInitialize()
+        public override void DeInitialize()
         {
 
         }

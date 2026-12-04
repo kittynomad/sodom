@@ -8,10 +8,8 @@ public class TestKillable : MonoBehaviour, IKillable
     [SerializeField] private GameObject _corpseObject;
     [SerializeField] private float _corpseFlingStrengthX = 5f;
     [SerializeField] private float _corpseFlingStrengthY = 5f;
-    [SerializeField] private ParticleSystem _bloodParticleSystem;
     [SerializeField] private Material _hitFlashMat;
     private SpriteRenderer _sR;
-    [SerializeField] private GameObject _bloodDeathFX;
 
     private float currentHealth;
 
@@ -25,10 +23,7 @@ public class TestKillable : MonoBehaviour, IKillable
     {
         currentHealth -= damageAmount;
         StartCoroutine(HitFlash());
-        if (_bloodParticleSystem != null)
-        {
-            _bloodParticleSystem.Play();
-        }
+        FXService.Instance.CreateBloodEffects(transform);
         if (currentHealth <= 0f)
         {
             OnKill(damageSource);
@@ -39,17 +34,17 @@ public class TestKillable : MonoBehaviour, IKillable
 
     public void OnKill(GameObject damageSource = null)
     {
+        
+        FXService.Instance.CreateEnemyDeathEffects(transform, damageSource.transform);
 
-        GameObject bloodParticle = Instantiate(_bloodParticleSystem.gameObject, transform.position, Quaternion.identity);
-        GameObject bloodSmear = Instantiate(_bloodDeathFX, transform.position, Quaternion.identity);
         GameObject corpse = Instantiate(_corpseObject, transform.position, transform.rotation);
 
-        bloodParticle.GetComponent<ParticleSystem>().Play();
+        //bloodParticle.GetComponent<ParticleSystem>().Play();
         
         if(damageSource != null)
         {
             bool damageSourceIsRight = damageSource.transform.position.x > transform.position.x;
-            if (damageSourceIsRight) bloodSmear.transform.localScale = new Vector3(-1, 1, 1);
+            //if (damageSourceIsRight) bloodSmear.transform.localScale = new Vector3(-1, 1, 1);
             corpse.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(_corpseFlingStrengthX * (damageSourceIsRight ? -1 : 1), _corpseFlingStrengthY);
         }
 

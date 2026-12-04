@@ -64,6 +64,8 @@ public class CorpseController : InteractableEntity
 
     public void DestroyCorpse()
     {
+        FXService.Instance.CreateGibs(transform);
+        //TODO: replace below line with FXService call
         Instantiate(_destroyParticles, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
