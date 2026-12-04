@@ -21,8 +21,21 @@ namespace TFOOL.ManagersAndServices
         private bool hasFinishedInitializing = false;
         public bool HasFinishedInitializing { get => hasFinishedInitializing;}
 
+        public static Manager Instance;
+
         public virtual async Awaitable Initialize()
         {
+            #region Singleton
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(this);
+            }
+            else if (Instance != this)
+            {
+                Destroy(this);
+            }
+            #endregion
 
             foreach (var service in ServiceReferences)
             {
