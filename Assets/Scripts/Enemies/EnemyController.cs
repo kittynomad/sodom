@@ -11,10 +11,11 @@ using NaughtyAttributes;
 using System;
 using System.Threading;
 using UnityEngine;
+using TFOOL.Enemies.AI;
 
-namespace TFOOL.Enemies.AI
+namespace TFOOL.Enemies
 {
-    public class EnemyController : MonoBehaviour
+    public partial class EnemyController : MonoBehaviour
     {
         // Serialized Fields
         [SerializeField] private Animator enemyAnimator;
@@ -82,6 +83,7 @@ namespace TFOOL.Enemies.AI
         // Set to the first state by default.
         private void Start()
         {
+            // Check if the enemy is already dead according to the EnemyService.
             SetState(ai.GetState(0));
         }
 
@@ -104,6 +106,15 @@ namespace TFOOL.Enemies.AI
                 }
             }
         }
+
+        #region GUID
+
+        [ContextMenu("GUID/Print GUID")]
+        private void PrintGUID()
+        {
+            Debug.Log(_guid);
+        }
+        #endregion
 
         #region Decision Engine
 

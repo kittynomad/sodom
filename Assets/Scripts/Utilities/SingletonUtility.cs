@@ -16,7 +16,7 @@ namespace TFOOL
         {
             if (instanceVar != null && instanceVar != obj)
             {
-                Debug.LogError($"Duplicate {obj.GetType().Name} found.  Deleting.");
+                Debug.LogWarning($"Duplicate {obj.GetType().Name} found.  Deleting.");
                 GameObject.Destroy(obj.gameObject);
                 return false;
             }
