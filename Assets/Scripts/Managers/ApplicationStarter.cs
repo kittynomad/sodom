@@ -17,14 +17,15 @@ public class ApplicationStarter : MonoBehaviour
 
     async void Start()
     {
-        try
+        await InitManagers();
+        /*try
         {
             await InitManagers();
         }
         catch
         {
             Debug.Log("Manager initializaton CANCELLED!!!");
-        }
+        }*/
         
         print("start has finished");
     }

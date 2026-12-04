@@ -47,4 +47,8 @@ MonoBehaviour:
   ManagerReferences:
   - {fileID: 8581114734065637600, guid: d98c49a1f7a6d5747b132dd2e59f0a3a, type: 3}
   - {fileID: 7784345213877859198, guid: 86b126d93d358a34e95880586e385e15, type: 3}
+  - {fileID: 6272182833293184098, guid: b6ad05a995a39f74d8331488290c21bc, type: 3}
+  - {fileID: 6202860980197969061, guid: 0620b6b38e9cec440ae5b3b744807042, type: 3}
+  - {fileID: 5488099352138092401, guid: f677ff78bb5ae19458a051a70411de66, type: 3}
+  - {fileID: 5618699892147465198, guid: 573b807e8c8cb4e48be38752f74794a3, type: 3}
   ManagerInstances: []

@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 
 namespace TFOOL.World
 {
-    public class LevelStreamingService : Service
+    public class LevelStreamingService : Service<LevelStreamingService>
     {
         private const float DOOR_BUFFER_TIME = 0.1f;
 
