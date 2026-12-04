@@ -438,6 +438,7 @@ GameObject:
   - component: {fileID: 8385949405120728227}
   - component: {fileID: 29003965345087154}
   - component: {fileID: 1796742566688072690}
+  - component: {fileID: 4048756548648522518}
   - component: {fileID: 4367419085721358166}
   - component: {fileID: 4733860627642189765}
   m_Layer: 9
@@ -550,6 +551,20 @@ MonoBehaviour:
     stunTime: 1
   enemyController: {fileID: 4367419085721358166}
   rb: {fileID: 0}
+  _fMODAudio: {fileID: 0}
+--- !u!114 &4048756548648522518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8817419937492880481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89635e2a958cf640b391a87140fc30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TFOOL.ObjectGUID
+  _guidString: 
 --- !u!114 &4367419085721358166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -562,9 +577,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4acf2aff95ff2dc49aca30e4ea10eb9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  _guidString: 
   enemyAnimator: {fileID: 5648405062255771708}
   ai: {fileID: 0}
+  <Guid>k__BackingField: {fileID: 4048756548648522518}
 --- !u!114 &4733860627642189765
 MonoBehaviour:
   m_ObjectHideFlags: 0

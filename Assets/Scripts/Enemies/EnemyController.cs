@@ -15,11 +15,14 @@ using TFOOL.Enemies.AI;
 
 namespace TFOOL.Enemies
 {
+    [RequireComponent(typeof(ObjectGUID))]
     public partial class EnemyController : MonoBehaviour
     {
         // Serialized Fields
         [SerializeField] private Animator enemyAnimator;
         [SerializeField] private EnemyAI ai;
+
+        [field: SerializeField, ComponentReference] public ObjectGUID Guid { get; private set; }
 
         private EnemyState currentState;
         private CancellationTokenSource stateCanceller;
@@ -106,15 +109,6 @@ namespace TFOOL.Enemies
                 }
             }
         }
-
-        #region GUID
-
-        [ContextMenu("GUID/Print GUID")]
-        private void PrintGUID()
-        {
-            Debug.Log(_guid);
-        }
-        #endregion
 
         #region Decision Engine
 
