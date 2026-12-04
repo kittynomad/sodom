@@ -10,7 +10,7 @@ public class FXService : Service<FXService>
 
     public void CreateEnemyDeathEffects(Transform enemyTransform, Transform damageSource = null)
     {
-        Instantiate(_bloodParticles, enemyTransform.position, enemyTransform.rotation);
+        CreateBloodEffects(enemyTransform);
         GameObject temp = Instantiate(_bloodSmearFX, enemyTransform.position, enemyTransform.rotation);
         CreateGibs(enemyTransform);
         if(damageSource != null)
@@ -20,6 +20,11 @@ public class FXService : Service<FXService>
 
         }
 
+    }
+
+    public void CreateBloodEffects(Transform bloodTransform)
+    {
+        Instantiate(_bloodParticles, bloodTransform.position, bloodTransform.rotation);
     }
 
     public void CreateGibs(Transform jibPosition)
