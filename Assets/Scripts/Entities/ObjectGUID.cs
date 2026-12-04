@@ -52,6 +52,14 @@ namespace TFOOL
         }
         #endregion
 
+        /// <summary>
+        /// Sets the GUID of this object at runtime.
+        /// </summary>
+        /// <param name="guidString"></param>
+        public void SetGuid(string guidString)
+        {
+            _guidString = guidString;
+        }
 
 #if UNITY_EDITOR
         /// <summary>
@@ -79,7 +87,7 @@ namespace TFOOL
         public void OnBeforeSerialize()
         {
             // Prefab should not have a serialized guid.
-            if (PrefabUtility.IsPartOfPrefabAsset(gameObject))
+            if (gameObject == null || PrefabUtility.IsPartOfPrefabAsset(gameObject))
             {
                 _guidString = "";
             }
@@ -103,7 +111,6 @@ namespace TFOOL
                 
 
             }
-            Debug.Log($"_guid: {_guid}\n_guidString: {_guidString}");
         }
 #endif
     }

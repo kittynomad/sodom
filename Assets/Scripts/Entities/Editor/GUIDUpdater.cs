@@ -26,7 +26,7 @@ namespace TFOOL.Enemies.Editor
                 && !PrefabUtility.IsPartOfPrefabAsset(go) // Only assign a GUID if the GameObject is a part of a prefab instance, not an asset.
                 && !guidObj.IsGUIDAssigned)
             {
-                //guidObj.GenerateGUID();
+                guidObj.GenerateGUID();
                 EditorUtility.SetDirty(guidObj);
             }
         }

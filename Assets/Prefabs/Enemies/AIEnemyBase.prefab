@@ -578,6 +578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   enemyAnimator: {fileID: 5648405062255771708}
+  enemySprite: {fileID: 4924662882736740542}
   ai: {fileID: 0}
   <Guid>k__BackingField: {fileID: 4048756548648522518}
 --- !u!114 &4733860627642189765

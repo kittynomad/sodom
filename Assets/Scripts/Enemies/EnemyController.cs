@@ -19,7 +19,8 @@ namespace TFOOL.Enemies
     public partial class EnemyController : MonoBehaviour
     {
         // Serialized Fields
-        [SerializeField] private Animator enemyAnimator;
+        [SerializeField, BoxGroup("Child References")] private Animator enemyAnimator;
+        [SerializeField, BoxGroup("Child References")] private SpriteRenderer enemySprite;
         [SerializeField] private EnemyAI ai;
 
         [field: SerializeField, ComponentReference] public ObjectGUID Guid { get; private set; }
@@ -42,6 +43,7 @@ namespace TFOOL.Enemies
         public CancellationToken StateCancelToken => stateCanceller.Token;
         public int DirectionToTarget => (int)Mathf.Sign(ToTarget.x);
         public Animator Animator => enemyAnimator;
+        public SpriteRenderer SpriteRenderer => enemySprite;
         public string AnimationSignal
         {
             get

@@ -34,12 +34,19 @@ namespace AriUtils.Editor
                     // Display a debug message.
                     EditorGUI.HelpBox(position, $"No {fieldInfo.FieldType} attached to this GameObject.", MessageType.Error);
                 }
-                else if (!(Attribute.GetCustomAttribute(parentComponent.GetType(), typeof(RequireComponent)) is RequireComponent))
-                {
-                    
-                    EditorGUI.HelpBox(position, $"It is recommended to use the RequireComponent(typeof" +
-                        $"({fieldInfo.FieldType.Name})) attribute on {parentComponent.GetType().Name}", MessageType.Info);
-                }
+                //else
+                //{
+                //    bool hasAtb = false;
+                //    foreach(Attribute atb in Attribute.GetCustomAttributes(parentComponent.GetType(), typeof(RequireComponent)))
+                //    {
+                //        hasAtb |= atb is RequireComponent req && req.TypeId.GetType() == fieldInfo.FieldType;
+                //    }
+                //    if (!hasAtb)
+                //    {
+                //        EditorGUI.HelpBox(position, $"It is recommended to use the RequireComponent(typeof" +
+                //        $"({fieldInfo.FieldType.Name})) attribute on {parentComponent.GetType().Name}", MessageType.Info);
+                //    }
+                //}
             }
             else
             {
@@ -53,9 +60,10 @@ namespace AriUtils.Editor
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
-            if (!(property.serializedObject.targetObject is Component parentComponent && EditorUtils.IsClassOrSubclass(fieldInfo.FieldType, typeof(Component))) || 
-                property.objectReferenceValue == null || 
-                !(Attribute.GetCustomAttribute(parentComponent.GetType(), typeof(RequireComponent)) is RequireComponent))
+            if (!(property.serializedObject.targetObject is Component parentComponent && EditorUtils.IsClassOrSubclass(fieldInfo.FieldType, typeof(Component))) 
+                || property.objectReferenceValue == null 
+                //|| !(Attribute.GetCustomAttribute(parentComponent.GetType(), typeof(RequireComponent)) is RequireComponent)
+                )
             {
                 // Show an error message.
                 return base.GetPropertyHeight(property, label) * 2;
