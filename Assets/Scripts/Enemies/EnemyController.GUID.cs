@@ -6,6 +6,7 @@
 //
 // Brief Description : struct for containing an enemy's GUID.s
 *****************************************************************************/
+using NaughtyAttributes;
 using System;
 using UnityEditor;
 using UnityEngine;
@@ -17,7 +18,7 @@ namespace TFOOL.Enemies
         , ISerializationCallbackReceiver
 #endif
     {
-        [SerializeField] private string _guidString;
+        [SerializeField, ReadOnly] private string _guidString;
         private Guid _guid;
 
         public string EnemyGUID => _guidString;
@@ -41,8 +42,7 @@ namespace TFOOL.Enemies
         }
 
         public void OnAfterDeserialize()
-        {
-            
+        {            
         }
 
         public void OnBeforeSerialize()
