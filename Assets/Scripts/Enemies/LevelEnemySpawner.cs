@@ -35,7 +35,7 @@ namespace TFOOL.Enemies
 
         private void Start()
         {
-            if (true) // Put check for if the enemy is already dead here.
+            if (!EnemyService.DeadEnemies.Contains(_enemyGuid)) // Prevent enemy from spawning if dead.
             {
                 EnemyController enemy = Instantiate(_enemy, transform.position, transform.rotation, transform.parent);
                 enemy.gameObject.name = enemy.gameObject.name.Replace("(Clone)", "");

@@ -86,31 +86,37 @@ namespace TFOOL
 
         public void OnBeforeSerialize()
         {
-            // Prefab should not have a serialized guid.
-            if (gameObject == null || PrefabUtility.IsPartOfPrefabAsset(gameObject))
+            try
             {
-                _guidString = "";
-            }
-            // If the _guidString was changeed via an external source (and therefore _guid was not changed), revert back to _guid.
-            else if (_guid.ToString() != _guidString)
-            {
-                // If this is the first time loading the guid, use the serialized guidString to set _guid.
-                // Should auto-exclude prefabs.
-
-                if (_guid == Guid.Empty)
+                // Prefab should not have a serialized guid.
+                if (PrefabUtility.IsPartOfPrefabAsset(gameObject))
                 {
-                    if (IsGUIDAssigned)
+                    _guidString = "";
+                }
+                // If the _guidString was changeed via an external source (and therefore _guid was not changed), revert back to _guid.
+                else if (_guid.ToString() != _guidString)
+                {
+                    // If this is the first time loading the guid, use the serialized guidString to set _guid.
+                    // Should auto-exclude prefabs.
+
+                    if (_guid == Guid.Empty)
                     {
-                        _guid = new Guid(_guidString); 
+                        if (IsGUIDAssigned)
+                        {
+                            _guid = new Guid(_guidString);
+                        }
+                    }
+                    else
+                    {
+                        _guidString = _guid.ToString();
                     }
                 }
-                else
-                {
-                    _guidString = _guid.ToString();
-                }
-                
-
             }
+            catch (NullReferenceException)
+            {
+                // Do nothing if null reference occurs, just skip execution.
+            }
+            
         }
 #endif
     }

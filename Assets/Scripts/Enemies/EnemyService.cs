@@ -14,5 +14,7 @@ namespace TFOOL.Enemies
     public class EnemyService : Service
     {
         private static HashSet<string> deadEnemies = new HashSet<string>();
+
+        public static HashSet<string> DeadEnemies => deadEnemies;
     }
 }
