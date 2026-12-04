@@ -7,6 +7,7 @@ using TFOOL.Audio;
 
 namespace TFOOL.Enemies
 {
+    [RequireComponent(typeof(EnemyController))]
     public class EnemyHealth : MonoBehaviour, IKillable, IEnemySensor
     {
         [SerializeField, Tooltip("Maximum health of the enemy.")] private float _maxHealth;
@@ -22,7 +23,7 @@ namespace TFOOL.Enemies
         private float stunCooldown;
         [SerializeField] private StunnedState stunState;
 
-        [SerializeField, ShowIfNull] private EnemyController enemyController;
+        [SerializeField, ComponentReference] private EnemyController enemyController;
         [SerializeField, ShowIfNull] private Rigidbody2D rb;
 
 
@@ -94,6 +95,7 @@ namespace TFOOL.Enemies
                 Vector2 damageDir = Vector2.Normalize(transform.position - damageSource.transform.position);
                 corpse.GetComponent<Rigidbody2D>().AddForce(damageDir * _corpseFlingStrength, ForceMode2D.Impulse);
             }
+            EnemyService.DeadEnemies.Add(enemyController.Guid); // Log this enemy as dead, so it doesn't respawn until a reset.
             Destroy(gameObject);
         }
 
