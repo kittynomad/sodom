@@ -39,18 +39,17 @@ public class TestKillable : MonoBehaviour, IKillable
 
     public void OnKill(GameObject damageSource = null)
     {
+        
+        FXService.Instance.CreateEnemyDeathEffects(transform);
 
-        GameObject bloodParticle = Instantiate(_bloodParticleSystem.gameObject, transform.position, Quaternion.identity);
-        GameObject bloodSmear = Instantiate(_bloodDeathFX, transform.position, Quaternion.identity);
         GameObject corpse = Instantiate(_corpseObject, transform.position, transform.rotation);
-        FXService.Instance.CreateGibs(this.transform);
 
-        bloodParticle.GetComponent<ParticleSystem>().Play();
+        //bloodParticle.GetComponent<ParticleSystem>().Play();
         
         if(damageSource != null)
         {
             bool damageSourceIsRight = damageSource.transform.position.x > transform.position.x;
-            if (damageSourceIsRight) bloodSmear.transform.localScale = new Vector3(-1, 1, 1);
+            //if (damageSourceIsRight) bloodSmear.transform.localScale = new Vector3(-1, 1, 1);
             corpse.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(_corpseFlingStrengthX * (damageSourceIsRight ? -1 : 1), _corpseFlingStrengthY);
         }
 

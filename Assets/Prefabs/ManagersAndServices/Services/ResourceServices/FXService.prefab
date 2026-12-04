@@ -45,3 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FXService
   _gibParticles: {fileID: 5819737545001057115, guid: 8dd5e211e91d28a45a9bbb19753ee88a, type: 3}
+  _bloodParticles: {fileID: 4837275697015905182, guid: fd6819a9f74e2414f8a732b97d07ddac, type: 3}
+  _bloodSmearFX: {fileID: 7238399625850922170, guid: c188e58afe8b0e8408f0426b61bad0e7, type: 3}
